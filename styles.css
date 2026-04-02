@@ -1,0 +1,270 @@
+:root {
+  --ns-white: #ffffff;
+  --ns-text-1: #2b444b; /* Neutral / Neutral 1 */
+  --ns-text-2: #546469; /* Neutral / Neutral 3 */
+  --ns-primary: #1674a7; /* Action Primary / Active */
+  --ns-link: #1c94d4; /* Link */
+  --ns-shadow: 0px 2px 10px 4px rgba(0, 0, 0, 0.06);
+  --ns-radius: 20px;
+  --ns-font: "Noto Sans TC", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --ns-grad: linear-gradient(167.26deg, rgb(41, 55, 148) 0.15625%, rgb(0, 154, 169) 100.16%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ns-font);
+  background: #f3f6f7;
+}
+
+.ns-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.ns-modal {
+  width: min(864px, calc(100% - 32px));
+  background: var(--ns-white);
+  border-radius: var(--ns-radius);
+  box-shadow: var(--ns-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.ns-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  border-radius: 10px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ns-closeIcon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.ns-closeIconBase {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+/* Draw the white cross on top of the existing teal background icon. */
+.ns-closeIcon::before,
+.ns-closeIcon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 2px;
+  transform-origin: center;
+  z-index: 2;
+}
+
+.ns-closeIcon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ns-closeIcon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.ns-header {
+  height: 52px;
+  display: grid;
+  place-items: center;
+}
+
+.ns-headerTitle {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--ns-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.ns-body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.ns-imageWrap {
+  width: 430px;
+  flex: 0 0 430px;
+  padding: 0;
+}
+
+.ns-image {
+  width: 100%;
+  height: 319px;
+  object-fit: contain;
+  display: block;
+}
+
+.ns-form {
+  width: 430px;
+  flex: 0 0 430px;
+  padding: 20px 30px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ns-formInner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ns-lead {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000;
+  line-height: 24px;
+  margin-bottom: 16px;
+}
+
+.ns-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+#nsInputWrap {
+  width: 100%;
+}
+
+.ns-error {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: #e01b24; /* red */
+}
+
+.ns-error:empty {
+  display: none;
+}
+
+.ns-input {
+  width: 100%;
+  height: 48px;
+  border-radius: 4px;
+  border: 2px solid var(--ns-primary);
+  background: var(--ns-white);
+  padding: 10px 14px;
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  color: var(--ns-text-2);
+}
+
+.ns-input::placeholder {
+  color: var(--ns-text-2);
+  opacity: 0.8;
+}
+
+.ns-cta {
+  border: 0;
+  cursor: pointer;
+  width: 100%;
+  max-width: 260px;
+  align-self: center;
+  padding: 12px 0;
+  border-radius: 60px;
+  background: var(--ns-grad);
+  color: var(--ns-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  margin-bottom: 8px;
+}
+
+.ns-cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ns-terms {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--ns-text-1);
+}
+
+.ns-link {
+  color: var(--ns-link);
+  text-decoration: none;
+}
+
+.ns-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .ns-modal {
+    width: min(576px, calc(100% - 32px));
+  }
+
+  .ns-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ns-imageWrap {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .ns-image {
+    width: 100%;
+    height: 426px;
+  }
+
+  .ns-form {
+    width: 100%;
+    flex: 0 0 auto;
+    padding: 20px 30px 16px;
+  }
+
+  .ns-formInner {
+    align-items: flex-start;
+  }
+
+  .ns-cta {
+    max-width: 240px;
+  }
+}
+

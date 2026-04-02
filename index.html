@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SoSIM Newsletter Popup</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ns-overlay" id="nsOverlay" role="presentation">
+      <div
+        class="ns-modal"
+        id="nsModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="nsTitle"
+      >
+        <button class="ns-close" id="nsClose" type="button" aria-label="Close">
+          <span class="ns-closeIcon" aria-hidden="true">
+            <img
+              alt=""
+              class="ns-closeIconBase"
+                src="https://www.figma.com/api/mcp/asset/6431fe70-f5da-4418-a26b-0d841614f47f"
+            />
+          </span>
+        </button>
+
+        <header class="ns-header" aria-hidden="false">
+          <h2 class="ns-headerTitle" id="nsTitle">
+            <span>訂閱</span><span>SoSIM</span>
+          </h2>
+        </header>
+
+        <div class="ns-body">
+          <div class="ns-imageWrap">
+            <img
+              class="ns-image"
+              alt=""
+              src="https://www.figma.com/api/mcp/asset/9d714257-9c36-4e42-873a-3f5e69e01589"
+            />
+          </div>
+
+          <form class="ns-form" id="nsForm">
+            <div class="ns-formInner">
+              <div class="ns-lead" id="nsMessage">
+                完全免費！<br />
+                第一手SoSIM尊享優惠及禮遇。
+              </div>
+
+              <div class="ns-field">
+                <div id="nsInputWrap">
+                  <input
+                    class="ns-input"
+                    id="nsEmail"
+                    name="email"
+                    type="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    placeholder="請輸入電子郵件"
+                    aria-label="Email"
+                    required
+                  />
+                  <div
+                    class="ns-error"
+                    id="nsEmailError"
+                    role="alert"
+                    aria-live="polite"
+                  ></div>
+                </div>
+              </div>
+
+              <button class="ns-cta" type="submit" id="nsCta">
+                <span id="nsCtaText">訂閱</span>
+              </button>
+
+              <p class="ns-terms" id="nsTerms">
+                點擊「<strong>訂閱</strong>」即表示你同意我們的
+                <a class="ns-link" href="#" onclick="return false;">使用條款</a>
+                和
+                <a class="ns-link" href="#" onclick="return false;">私隱政策</a>。
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
