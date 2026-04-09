@@ -97,13 +97,13 @@ body {
 
 .ns-imageWrap {
   width: 430px;
-  flex: 0 0 430px;
+  flex: 0 0 434px;
   padding: 0;
 }
 
 .ns-image {
   width: 100%;
-  height: 319px;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
@@ -226,7 +226,7 @@ body {
 
   .ns-image {
     width: 100%;
-    height: 426px;
+    height: 100%;
   }
 
   .ns-form {
