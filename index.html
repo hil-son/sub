@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<meta name="theme-color" content="#1a100c" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Christmas Crush</title>
 <style>
   :root {
@@ -15,13 +19,28 @@
   html, body {
     margin: 0;
     height: 100%;
+    height: 100dvh;
     background: #140c0a;
     font-family: "Avenir Next", "Segoe UI", Inter, system-ui, sans-serif;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     min-height: 100%;
+    min-height: 100dvh;
     display: grid;
     place-items: center;
+    overscroll-behavior: none;
+  }
+  html.is-mobile, html.is-mobile body {
+    overflow: hidden;
+    background: #1a100c;
+    touch-action: manipulation;
+  }
+  html.is-mobile body { display: block; }
+  html.is-mobile #stage {
+    position: fixed;
+    box-shadow: none;
+    transform-origin: center center;
   }
   #stage {
     width: var(--phone-w);
@@ -1258,11 +1277,36 @@ function stepPug(dt) {
 }
 
 function fit() {
-  const pad = 16;
-  const scale = Math.min((window.innerWidth - pad) / 393, (window.innerHeight - pad) / 852, 1.25);
-  document.getElementById("stage").style.transform = "scale(" + scale + ")";
+  const stage = document.getElementById("stage");
+  const vv = window.visualViewport;
+  const vw = vv ? vv.width : window.innerWidth;
+  const vh = vv ? vv.height : window.innerHeight;
+  const mobile = window.matchMedia("(max-width: 540px), (pointer: coarse) and (max-height: 540px)").matches;
+  document.documentElement.classList.toggle("is-mobile", mobile);
+  if (mobile) {
+    const sx = vw / 393;
+    const sy = vh / 852;
+    const contain = Math.min(sx, sy);
+    const cover = Math.max(sx, sy);
+    const crop = cover > 0 ? (cover - contain) / cover : 0;
+    const scale = crop < 0.06 ? cover : contain;
+    stage.style.left = ((vv ? vv.offsetLeft : 0) + vw / 2) + "px";
+    stage.style.top = ((vv ? vv.offsetTop : 0) + vh / 2) + "px";
+    stage.style.transform = "translate(-50%, -50%) scale(" + scale + ")";
+  } else {
+    stage.style.left = "";
+    stage.style.top = "";
+    const pad = 16;
+    const scale = Math.min((vw - pad) / 393, (vh - pad) / 852, 1.25);
+    stage.style.transform = "scale(" + scale + ")";
+  }
 }
 window.addEventListener("resize", fit);
+window.addEventListener("orientationchange", fit);
+if (window.visualViewport) {
+  visualViewport.addEventListener("resize", fit);
+  visualViewport.addEventListener("scroll", fit);
+}
 fit();
 bestEl.textContent = commas(best);
 requestAnimationFrame(tick);
